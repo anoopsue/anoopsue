@@ -295,7 +295,7 @@
       <!-- Bottom-Center Oversized Typing Headline -->
       <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
         <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2.1rem, 5.4vw, 4.9rem);">
-          <span id="typingText">I build AI systems</span><span class="typing-cursor" aria-hidden="true"></span>
+          <span id="typingText">I build Financing apps </span><span class="typing-cursor" aria-hidden="true"></span>
         </h1>
       </div>
 
@@ -529,8 +529,12 @@
         </div>
       </div>
 
-      <!-- Right Column: Contact Form (Connected to anoopsue@gmail.com via FormSubmit) -->
-      <form id="contactForm" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5" novalidate>
+      <!-- Right Column: Contact Form (Direct POST to anoopsue@gmail.com via FormSubmit) -->
+      <form id="contactForm" action="https://formsubmit.co/anoopsue@gmail.com" method="POST" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5">
+        <input type="hidden" name="_subject" value="New Portfolio Inquiry from anoopsue.site" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://anoopsue.site/#contact" />
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="senderName" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Name</label>
@@ -545,7 +549,7 @@
           <label for="senderMessage" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Message</label>
           <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your project, ERP workflow, or idea..." class="w-full px-4 py-3 rounded-lg bg-[#101010] border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emeraldNeon transition resize-y"></textarea>
         </div>
-        <button id="submitBtn" type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] transition disabled:opacity-50 disabled:cursor-not-allowed">
+        <button id="submitBtn" type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] transition">
           Send Message
         </button>
       </form>
@@ -686,7 +690,7 @@
          3. OVERSIZED HERO TYPING ANIMATION
          ---------------------------------------------------------------------- */
       const phrases = [
-        'I build AI systems',
+        'I build Financing apps',
         'I automate ERPs',
         'I code web & Android apps',
         'I design bold brands'
@@ -969,56 +973,6 @@
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
         });
-      });
-
-      /* ----------------------------------------------------------------------
-         7. CONTACT FORM HANDLER (DIRECT TO GMAIL VIA FORMSUBMIT)
-         ---------------------------------------------------------------------- */
-      const contactForm = document.getElementById('contactForm');
-      const submitBtn = document.getElementById('submitBtn');
-
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const name = document.getElementById('senderName').value.trim();
-        const email = document.getElementById('senderEmail').value.trim();
-        const message = document.getElementById('senderMessage').value.trim();
-
-        if (!name || !email || !message) {
-          showToast('Please fill in all fields before sending.');
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
-
-        try {
-          const response = await fetch('https://formsubmit.co/ajax/anoopsue@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              name: name,
-              email: email,
-              message: message,
-              _subject: `New Portfolio Inquiry from ${name}`,
-              _captcha: 'false'
-            })
-          });
-
-          if (response.ok) {
-            showToast(`Message sent! Thanks, ${name}.`);
-            contactForm.reset();
-          } else {
-            showToast('Could not send message. Please try again.');
-          }
-        } catch (err) {
-          showToast('Network error. Please email anoopsue@gmail.com directly.');
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Send Message';
-        }
       });
     })();
   </script>
