@@ -295,7 +295,7 @@
       <!-- Bottom-Center Oversized Typing Headline -->
       <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
         <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2.1rem, 5.4vw, 4.9rem);">
-          <span id="typingText">I build Financing apps </span><span class="typing-cursor" aria-hidden="true"></span>
+          <span id="typingText">I build AI systems</span><span class="typing-cursor" aria-hidden="true"></span>
         </h1>
       </div>
 
@@ -529,11 +529,12 @@
         </div>
       </div>
 
-      <!-- Right Column: Contact Form (Direct POST to anoopsue@gmail.com via FormSubmit) -->
-      <form id="contactForm" action="https://formsubmit.co/anoopsue@gmail.com" method="POST" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5">
-        <input type="hidden" name="_subject" value="New Portfolio Inquiry from anoopsue.site" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://anoopsue.site/#contact" />
+      <!-- Right Column: Contact Form (Connected to anoopsue@gmail.com via Web3Forms) -->
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5">
+        <input type="hidden" name="access_key" value="feb91fe0-5901-4c07-86db-b1292935845e" />
+        <input type="hidden" name="subject" value="New Portfolio Inquiry from anoopsue.site" />
+        <input type="hidden" name="redirect" value="https://anoopsue.site/#contact" />
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
@@ -690,7 +691,7 @@
          3. OVERSIZED HERO TYPING ANIMATION
          ---------------------------------------------------------------------- */
       const phrases = [
-        'I build Financing apps',
+        'I build AI systems',
         'I automate ERPs',
         'I code web & Android apps',
         'I design bold brands'
