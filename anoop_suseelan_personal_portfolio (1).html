@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anoop Suseelan — AI-Powered Developer, ERP Automation &amp; Designer</title>
+  <meta name="description" content="Personal portfolio of Anoop Suseelan based in Kerala, India. AI-Powered Developer, ERP Automation Specialist, Android Builder & Visual Designer." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#101010',
+            surface: '#161616',
+            surfaceHover: '#1d1d1d',
+            emeraldNeon: '#4bffa5',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CORE THEME & CVIO 5-LINE VERTICAL GRID
+       ========================================================================== */
+    :root {
+      --bg-main: #101010;
+      --accent: #4bffa5;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: #eeeeee;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Full-height 5 evenly spaced vertical gridlines */
+    .bg-vertical-lines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      justify-content: space-evenly;
+    }
+
+    .bg-vertical-lines span {
+      width: 1px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Glowing emerald center dot in navbar */
+    .emerald-beacon {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: #4bffa5;
+      box-shadow: 0 0 14px rgba(75, 255, 165, 0.75), 0 0 28px rgba(75, 255, 165, 0.35);
+      animation: pulseBeacon 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Cvio-style slanted parallelogram portrait clip-path */
+    .slanted-portrait-frame {
+      clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%);
+      -webkit-clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%);
+      position: relative;
+      background: #141414;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .slanted-portrait-frame {
+        clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        -webkit-clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+      }
+    }
+
+    /* Dark vignette overlay to blend portrait seamlessly into #101010 */
+    .portrait-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 48% 42%, rgba(16, 16, 16, 0) 35%, rgba(16, 16, 16, 0.78) 92%),
+        linear-gradient(to top, #101010 0%, rgba(16, 16, 16, 0.25) 26%, transparent 55%),
+        linear-gradient(to bottom, rgba(16, 16, 16, 0.65) 0%, transparent 22%);
+    }
+
+    /* Vertical "Follow Me" text */
+    .writing-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Typing cursor blink */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.85em;
+      background-color: #4bffa5;
+      margin-left: 6px;
+      vertical-align: -0.06em;
+      animation: blinkCursor 0.85s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Active nav link underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #4bffa5;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #4bffa5;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #101010;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4bffa5;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-neutral-200 selection:bg-emeraldNeon selection:text-black">
+
+  <!-- Full-Height 5 Vertical Gridlines -->
+  <div class="bg-vertical-lines" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- ========================================================================
+       1. FIXED TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#101010]/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between relative">
+      <!-- Left: Brand -->
+      <a href="#home" class="text-base sm:text-lg tracking-tight z-10">
+        <span class="text-neutral-400 font-normal">Anoop</span>
+        <span class="text-white font-bold ml-1">Suseelan</span>
+      </a>
+
+      <!-- Center-Top: Glowing Emerald Dot -->
+      <div class="hidden sm:flex items-center justify-center absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2" title="Available for projects">
+        <span class="emerald-beacon"></span>
+      </div>
+
+      <!-- Right: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-neutral-300 z-10" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active hover:text-white">Home</a>
+        <a href="#works" class="nav-link hover:text-white">Works</a>
+        <a href="#about" class="nav-link hover:text-white">About</a>
+        <a href="#contact" class="nav-link hover:text-white">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" type="button" class="md:hidden p-2.5 rounded-lg border border-white/10 text-neutral-300 hover:text-emeraldNeon hover:border-emeraldNeon/40 transition" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden bg-[#141414] border-b border-white/10 px-6 py-4 space-y-3">
+      <a href="#home" class="mobile-nav-link block py-2 text-sm font-medium text-emeraldNeon">Home</a>
+      <a href="#works" class="mobile-nav-link block py-2 text-sm font-medium text-neutral-300 hover:text-emeraldNeon">Works</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-sm font-medium text-neutral-300 hover:text-emeraldNeon">About</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-sm font-medium text-neutral-300 hover:text-emeraldNeon">Contact</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. FULL-VIEWPORT HERO SECTION (CVIO LAYOUT)
+       ======================================================================== -->
+  <section id="home" class="relative z-10 min-h-screen flex flex-col justify-between pt-24 pb-10 px-6 sm:px-10 max-w-7xl mx-auto">
+
+    <!-- Main Center Stage: Slanted Portrait + Overlapping Intro Text -->
+    <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-6">
+
+      <!-- Slanted Portrait Container (Left / Center-Left) -->
+      <div class="relative w-full max-w-[440px] sm:max-w-[540px] lg:max-w-[600px] aspect-[4/3.6] lg:ml-6 group">
+        <div class="slanted-portrait-frame w-full h-full shadow-2xl">
+          <!-- Portrait Image: defaults to portrait.png next to index.html, with clean fallback -->
+          <img
+            id="heroPortrait"
+            src="portrait.png"
+            alt="Anoop Suseelan monochrome portrait"
+            class="w-full h-full object-cover object-center grayscale contrast-125 brightness-95 transition duration-500 group-hover:scale-[1.03]"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan+%E2%80%A2+Click+Change+Photo';"
+          />
+          <div class="portrait-vignette"></div>
+        </div>
+
+        <!-- Discreet Floating "Change Photo" Button (Hover on desktop, subtle on mobile) -->
+        <button
+          id="changePhotoBtn"
+          type="button"
+          class="absolute top-4 right-14 sm:right-20 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs font-mono text-neutral-200 hover:border-emeraldNeon hover:text-emeraldNeon opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-all backdrop-blur-sm"
+          title="Upload your local portrait photo (saved in browser)"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          <span>Change Photo</span>
+        </button>
+        <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+      </div>
+
+      <!-- Right-Center Intro Text (Overlapping right edge of slanted portrait on desktop) -->
+      <div class="relative z-20 mt-8 lg:mt-0 lg:-ml-20 xl:-ml-16 max-w-md text-center lg:text-left">
+        <p class="text-base sm:text-lg leading-relaxed text-neutral-300 font-light">
+          Hello, I’m <span class="text-emeraldNeon font-semibold">Anoop Suseelan</span>, an AI-Powered Developer, ERP Automation Specialist &amp; Designer based in Kerala, India.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+          <a href="#works" class="px-5 py-2.5 rounded-md bg-emeraldNeon text-black text-xs font-mono font-semibold uppercase tracking-wider hover:bg-[#6effb7] transition">
+            Explore Works
+          </a>
+          <a href="#contact" class="px-5 py-2.5 rounded-md border border-white/15 bg-white/5 text-neutral-200 text-xs font-mono font-medium uppercase tracking-wider hover:border-emeraldNeon hover:text-emeraldNeon transition">
+            Get In Touch
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Contact Info (Left) + Oversized Typing Headline (Center) -->
+    <div class="relative z-20 mt-6 lg:mt-0 flex flex-col-reverse lg:flex-row items-center lg:items-end justify-between gap-6">
+
+      <!-- Bottom-Left Contact Info -->
+      <div class="text-xs font-mono text-neutral-400 space-y-1.5 text-center lg:text-left shrink-0">
+        <div>
+          <span class="text-neutral-500">E:</span>
+          <button
+            type="button"
+            onclick="copyText('anoopsuseelan@gmail.com', 'Email copied to clipboard!')"
+            class="hover:text-emeraldNeon transition ml-1"
+            title="Click to copy email"
+          >
+            anoopsuseelan@gmail.com
+          </button>
+        </div>
+        <div>
+          <span class="text-neutral-500">W:</span>
+          <a href="https://www.sabari.org/" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition ml-1">
+            sabari.org ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom-Center Oversized Typing Headline -->
+      <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
+        <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2.1rem, 5.4vw, 4.9rem);">
+          <span id="typingText">I build AI systems</span><span class="typing-cursor" aria-hidden="true"></span>
+        </h1>
+      </div>
+
+      <!-- Spacer for right social bar balance on desktop -->
+      <div class="hidden lg:block w-10 shrink-0"></div>
+    </div>
+
+    <!-- Right-Edge Vertical Social Bar (Fixed on large screens) -->
+    <aside class="hidden lg:flex flex-col items-center gap-4 fixed right-7 bottom-10 z-40" aria-label="Social Links">
+      <span class="writing-vertical text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-400">
+        Follow Me
+      </span>
+      <span class="w-px h-[45px] bg-white/20"></span>
+      <div class="flex flex-col items-center gap-3.5 text-neutral-400">
+        <!-- GitHub -->
+        <a href="https://github.com/hermessuee" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="GitHub" title="GitHub">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/in/anoopsuseelan" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="LinkedIn" title="LinkedIn">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+        <!-- Email -->
+        <button type="button" onclick="copyText('anoopsuseelan@gmail.com', 'Email copied to clipboard!')" class="hover:text-emeraldNeon transition" aria-label="Copy Email" title="Copy Email">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </button>
+        <!-- Telegram -->
+        <a href="https://t.me/anoopsuseelan" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="Telegram" title="Telegram">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ========================================================================
+       3. AI-DRIVEN ENGINEERING STRIP
+       ======================================================================== -->
+  <section class="relative z-10 border-y border-white/10 bg-[#141414]/70 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-3.5">
+          <span class="font-mono text-xs text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/30 px-2 py-1 rounded">01</span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Ideation &amp; Architecture</h3>
+            <p class="text-xs text-neutral-400 mt-1">Mapping real operational bottlenecks into lean software specs.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <span class="font-mono text-xs text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/30 px-2 py-1 rounded">02</span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">AI-Assisted Coding</h3>
+            <p class="text-xs text-neutral-400 mt-1">Rapidly shipping web apps, ERPs, and Android tools with AI workflows.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <span class="font-mono text-xs text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/30 px-2 py-1 rounded">03</span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Headless Automation</h3>
+            <p class="text-xs text-neutral-400 mt-1">Zero-touch Python &amp; GitHub Actions pipelines with Telegram alerts.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3.5">
+          <span class="font-mono text-xs text-emeraldNeon bg-emeraldNeon/10 border border-emeraldNeon/30 px-2 py-1 rounded">04</span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Production Deployment</h3>
+            <p class="text-xs text-neutral-400 mt-1">Fast, maintainable systems running live on GitHub Pages &amp; Neon DB.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. WORKS / FEATURED PROJECTS SECTION (#works)
+       ======================================================================== -->
+  <section id="works" class="relative z-10 py-24 px-6 sm:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldNeon">01 // Selected Works</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">Featured Systems &amp; Builds</h2>
+        <p class="text-neutral-400 text-sm sm:text-base mt-2 max-w-xl">
+          Custom ERPs, corporate web platforms, Android utilities, and headless automation pipelines engineered with AI-accelerated workflows.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        <button data-filter="all" class="filter-tab active px-3.5 py-2 rounded-md text-xs font-mono border border-emeraldNeon bg-emeraldNeon/10 text-emeraldNeon transition">All</button>
+        <button data-filter="Web & ERP" class="filter-tab px-3.5 py-2 rounded-md text-xs font-mono border border-white/10 bg-surface text-neutral-400 hover:text-white hover:border-white/25 transition">Web &amp; ERP</button>
+        <button data-filter="Android" class="filter-tab px-3.5 py-2 rounded-md text-xs font-mono border border-white/10 bg-surface text-neutral-400 hover:text-white hover:border-white/25 transition">Android</button>
+        <button data-filter="Automation" class="filter-tab px-3.5 py-2 rounded-md text-xs font-mono border border-white/10 bg-surface text-neutral-400 hover:text-white hover:border-white/25 transition">Automation</button>
+        <button data-filter="Design" class="filter-tab px-3.5 py-2 rounded-md text-xs font-mono border border-white/10 bg-surface text-neutral-400 hover:text-white hover:border-white/25 transition">Design</button>
+      </div>
+    </div>
+
+    <!-- Projects Grid (Populated via JS) -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ========================================================================
+       5. ABOUT & TECH STACK SECTION (#about)
+       ======================================================================== -->
+  <section id="about" class="relative z-10 py-24 px-6 sm:px-10 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-12">
+      <span class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldNeon">02 // Profile &amp; Stack</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">About Me &amp; Capabilities</h2>
+    </div>
+
+    <!-- Grounded Bio -->
+    <div class="bg-surface border border-white/10 rounded-xl p-6 sm:p-8 mb-10">
+      <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+        Based in <strong class="text-white">Kerala, India</strong>, I operate at the intersection of enterprise distribution operations, AI-accelerated software development, and visual design. Rather than waiting on slow legacy IT cycles, I leverage modern AI engineering workflows to ship practical, high-impact tools—from custom web ERPs like <strong class="text-emeraldNeon">BizLedger</strong> and corporate sites like <strong class="text-emeraldNeon">sabari.org</strong> to custom <strong class="text-emeraldNeon">Hermes</strong> Android apps and zero-touch Python automation pipelines.
+      </p>
+    </div>
+
+    <!-- 4 Tech Stack Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card 1: AI & Automation -->
+      <div class="bg-surface border border-white/10 hover:border-emeraldNeon/50 rounded-xl p-6 transition group">
+        <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-white mb-3">AI &amp; Automation</h3>
+        <ul class="space-y-2 text-xs font-mono text-neutral-400">
+          <li>• Python &amp; Pandas</li>
+          <li>• Selenium Headless</li>
+          <li>• GitHub Actions CI/CD</li>
+          <li>• AI Coding Workflows</li>
+          <li>• Telegram Bot Alerts</li>
+        </ul>
+      </div>
+
+      <!-- Card 2: Web & Apps -->
+      <div class="bg-surface border border-white/10 hover:border-emeraldNeon/50 rounded-xl p-6 transition group">
+        <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-white mb-3">Web &amp; Apps</h3>
+        <ul class="space-y-2 text-xs font-mono text-neutral-400">
+          <li>• HTML5 / CSS3 / JS</li>
+          <li>• Custom Android (Hermes)</li>
+          <li>• SheetJS Excel Engine</li>
+          <li>• PostgreSQL (Neon)</li>
+          <li>• Single-File Web Apps</li>
+        </ul>
+      </div>
+
+      <!-- Card 3: Enterprise Ops -->
+      <div class="bg-surface border border-white/10 hover:border-emeraldNeon/50 rounded-xl p-6 transition group">
+        <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-white mb-3">Enterprise Ops</h3>
+        <ul class="space-y-2 text-xs font-mono text-neutral-400">
+          <li>• Custom ERP (BizLedger)</li>
+          <li>• IvyDMS &amp; SAP S/4HANA</li>
+          <li>• AR &amp; DRCP Analytics</li>
+          <li>• Distribution Workflows</li>
+          <li>• Tampermonkey Utilities</li>
+        </ul>
+      </div>
+
+      <!-- Card 4: Design & Media -->
+      <div class="bg-surface border border-white/10 hover:border-emeraldNeon/50 rounded-xl p-6 transition group">
+        <div class="w-10 h-10 rounded-lg bg-emeraldNeon/10 border border-emeraldNeon/30 flex items-center justify-center text-emeraldNeon mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-white mb-3">Design &amp; Media</h3>
+        <ul class="space-y-2 text-xs font-mono text-neutral-400">
+          <li>• Corporate Branding</li>
+          <li>• UI &amp; Portal Graphics</li>
+          <li>• AI Image-to-Video</li>
+          <li>• Event &amp; Print Posters</li>
+          <li>• Logo Identity Systems</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. CONTACT SECTION (#contact)
+       ======================================================================== -->
+  <section id="contact" class="relative z-10 py-24 px-6 sm:px-10 max-w-7xl mx-auto border-t border-white/10">
+    <div class="mb-12">
+      <span class="font-mono text-xs uppercase tracking-[0.2em] text-emeraldNeon">03 // Connect</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">Get In Touch</h2>
+      <p class="text-neutral-400 text-sm sm:text-base mt-2 max-w-xl">
+        Have an ERP automation challenge, custom web/Android app idea, or branding project? Let’s talk.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Direct Details -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-surface border border-white/10 rounded-xl p-5 flex items-center justify-between gap-4">
+          <div>
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Email</span>
+            <span class="text-sm font-medium text-white">anoopsuseelan@gmail.com</span>
+          </div>
+          <button
+            type="button"
+            onclick="copyText('anoopsuseelan@gmail.com', 'Email copied to clipboard!')"
+            class="px-3 py-1.5 rounded-md border border-white/15 bg-black/40 text-xs font-mono text-emeraldNeon hover:border-emeraldNeon transition shrink-0"
+          >
+            COPY
+          </button>
+        </div>
+
+        <div class="bg-surface border border-white/10 rounded-xl p-5">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Location</span>
+          <span class="text-sm font-medium text-white">Kerala, India</span>
+        </div>
+
+        <div class="bg-surface border border-white/10 rounded-xl p-5 space-y-3">
+          <span class="block font-mono text-[11px] uppercase tracking-wider text-neutral-500">Live Links</span>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="https://github.com/hermessuee" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-neutral-300 hover:border-emeraldNeon hover:text-emeraldNeon transition">GitHub ↗</a>
+            <a href="https://www.sabari.org/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-neutral-300 hover:border-emeraldNeon hover:text-emeraldNeon transition">sabari.org ↗</a>
+            <a href="https://hermessuee.github.io/bizledger/login/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-neutral-300 hover:border-emeraldNeon hover:text-emeraldNeon transition">BizLedger ERP ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Contact Form -->
+      <form id="contactForm" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="senderName" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Name</label>
+            <input id="senderName" type="text" required placeholder="Your name" class="w-full px-4 py-3 rounded-lg bg-[#101010] border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emeraldNeon transition" />
+          </div>
+          <div>
+            <label for="senderEmail" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Email</label>
+            <input id="senderEmail" type="email" required placeholder="you@domain.com" class="w-full px-4 py-3 rounded-lg bg-[#101010] border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emeraldNeon transition" />
+          </div>
+        </div>
+        <div>
+          <label for="senderMessage" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Message</label>
+          <textarea id="senderMessage" rows="4" required placeholder="Tell me about your project, ERP workflow, or idea..." class="w-full px-4 py-3 rounded-lg bg-[#101010] border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emeraldNeon transition resize-y"></textarea>
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] transition">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-6 text-center font-mono text-xs text-neutral-500">
+    &copy; 2026 Anoop Suseelan — AI-Powered Developer &amp; Automation Specialist.
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT ARCHITECTURE MODAL
+       ======================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-[#161616] border border-white/15 rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-[#161616] border-b border-white/10 px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <span id="modalMeta" class="font-mono text-xs text-emeraldNeon uppercase tracking-wider"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-white mt-1"></h3>
+        </div>
+        <button id="modalCloseBtn" type="button" class="px-3 py-1.5 rounded-md border border-white/15 text-xs font-mono text-neutral-400 hover:text-white hover:border-white/40 transition">
+          ESC
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldNeon mb-1.5">Overview &amp; Problem</h4>
+          <p id="modalProblem" class="text-sm text-neutral-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldNeon mb-1.5">Architecture</h4>
+          <p id="modalArchitecture" class="text-sm text-neutral-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldNeon mb-2">Key Highlights</h4>
+          <ul id="modalFeatures" class="space-y-1.5 text-sm text-neutral-300"></ul>
+        </div>
+        <div>
+          <h4 class="font-mono text-xs uppercase tracking-wider text-emeraldNeon mb-2">Tech Stack</h4>
+          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div id="modalLiveWrap" class="pt-3 border-t border-white/10 hidden">
+          <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] transition">
+            Launch Live Project ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-[#1a1a1a] border border-emeraldNeon/60 text-white px-5 py-3 rounded-lg shadow-xl font-mono text-xs flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emeraldNeon"></span>
+    <span id="toastMsg">Notification</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. TOAST & CLIPBOARD UTILITY (Iframe-safe)
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 2600);
+      }
+
+      window.copyText = function (text, successMsg) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'Copied to clipboard!');
+        } catch (err) {
+          showToast('Copy failed — please select manually.');
+        } finally {
+          document.body.removeChild(temp);
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. PORTRAIT UPLOAD & LOCALSTORAGE PERSISTENCE
+         ---------------------------------------------------------------------- */
+      const heroPortrait = document.getElementById('heroPortrait');
+      const changePhotoBtn = document.getElementById('changePhotoBtn');
+      const photoFileInput = document.getElementById('photoFileInput');
+      const STORAGE_KEY = 'anoop_cvio_portrait_dataurl';
+
+      // Restore saved portrait if user uploaded one previously
+      try {
+        const savedPortrait = localStorage.getItem(STORAGE_KEY);
+        if (savedPortrait) {
+          heroPortrait.src = savedPortrait;
+        }
+      } catch (e) {}
+
+      changePhotoBtn.addEventListener('click', () => {
+        photoFileInput.click();
+      });
+
+      photoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          const dataUrl = evt.target.result;
+          heroPortrait.src = dataUrl;
+          try {
+            localStorage.setItem(STORAGE_KEY, dataUrl);
+            showToast('Portrait updated & saved locally!');
+          } catch (err) {
+            showToast('Portrait updated for this session.');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      /* ----------------------------------------------------------------------
+         3. OVERSIZED HERO TYPING ANIMATION
+         ---------------------------------------------------------------------- */
+      const phrases = [
+        'I build AI systems',
+        'I automate ERPs',
+        'I code web & Android apps',
+        'I design bold brands'
+      ];
+      const typingEl = document.getElementById('typingText');
+      let phraseIdx = 0;
+      let charIdx = phrases[0].length;
+      let isDeleting = false;
+
+      function tickTyping() {
+        const current = phrases[phraseIdx];
+        if (!isDeleting) {
+          charIdx++;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx === current.length) {
+            isDeleting = true;
+            setTimeout(tickTyping, 2000);
+            return;
+          }
+          setTimeout(tickTyping, 75);
+        } else {
+          charIdx--;
+          typingEl.textContent = current.slice(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            phraseIdx = (phraseIdx + 1) % phrases.length;
+            setTimeout(tickTyping, 350);
+            return;
+          }
+          setTimeout(tickTyping, 40);
+        }
+      }
+      setTimeout(() => {
+        isDeleting = true;
+        tickTyping();
+      }, 2200);
+
+      /* ----------------------------------------------------------------------
+         4. PROJECTS DATA, RENDERING & FILTERING
+         ---------------------------------------------------------------------- */
+      const PROJECTS = [
+        {
+          id: 'PRJ-01',
+          title: 'BizLedger — Custom ERP System',
+          categories: ['Web & ERP'],
+          liveUrl: 'https://hermessuee.github.io/bizledger/login/',
+          summary: 'AI-built custom business ledger and ERP web application with secure login, accounting workflows, and operational tracking.',
+          problem: 'Small and mid-sized operations needed a clean, fast, custom-tailored ERP ledger without bloated legacy enterprise licensing.',
+          architecture: 'Built with AI-assisted frontend and database architecture, deployed cleanly on GitHub Pages with modular login and ledger views.',
+          features: [
+            'Role-based login portal and clean operational dashboard',
+            'Custom accounting, ledger entries, and transaction tracking',
+            'Responsive web UI engineered for daily desktop & mobile use'
+          ],
+          stack: ['HTML/CSS/JS', 'Custom ERP', 'AI-Built', 'GitHub Pages']
+        },
+        {
+          id: 'PRJ-02',
+          title: 'Sabari Distribution Pvt. Ltd.',
+          categories: ['Web & ERP'],
+          liveUrl: 'https://www.sabari.org/',
+          summary: 'Full corporate web presence and digital branding for a multi-state distribution enterprise.',
+          problem: 'Needed a modern, authoritative corporate website reflecting decades of distribution excellence and multi-brand partnerships.',
+          architecture: 'Lightweight, fast-loading static corporate web architecture with structured service sections, brand showcases, and mobile responsiveness.',
+          features: [
+            'Clean corporate identity and responsive multi-device layout',
+            'Brand portfolio presentation and company heritage highlights',
+            'Optimized performance and SEO-ready structure'
+          ],
+          stack: ['Web Development', 'Corporate Branding', 'Responsive UI']
+        },
+        {
+          id: 'PRJ-03',
+          title: 'Hermes — Custom Android Apps',
+          categories: ['Android'],
+          liveUrl: '',
+          summary: 'Bespoke Android applications engineered with AI-assisted workflows for operational productivity and personal utility.',
+          problem: 'Off-the-shelf mobile apps rarely fit specialized field-ops and personal automation routines cleanly.',
+          architecture: 'Custom Android builds tailored for fast local execution, clean dark interfaces, and seamless workflow integration.',
+          features: [
+            'Purpose-built mobile utilities for daily operational speed',
+            'AI-accelerated development and rapid feature iteration',
+            'Lightweight footprint with clean, distraction-free UI'
+          ],
+          stack: ['Android', 'Mobile UI', 'AI-Assisted Dev', 'Custom Utilities']
+        },
+        {
+          id: 'PRJ-04',
+          title: 'Live AR & DRCP Reconciliation Dashboard',
+          categories: ['Web & ERP', 'Automation'],
+          liveUrl: '',
+          summary: 'Single-file HTML dashboard backed by Neon PostgreSQL with dynamic branch/DSE filters, SheetJS Excel export, and A4 print layouts.',
+          problem: 'Accounts receivable and route-level reconciliation relied on fragmented spreadsheets that went out of sync across branches.',
+          architecture: 'Zero-build single-file HTML/JS interface connected to serverless Neon PostgreSQL for live filtering, inline remarks, and print-ready reporting.',
+          features: [
+            'Dynamic multi-level filtering by branch, DSE, and aging bucket',
+            'One-click SheetJS Excel (.xlsx) export matching active filters',
+            'Precision A4 print stylesheets with repeating table headers'
+          ],
+          stack: ['Single-File HTML', 'Neon PostgreSQL', 'SheetJS', 'CSS Print']
+        },
+        {
+          id: 'PRJ-05',
+          title: 'Headless ERP Data Pipelines',
+          categories: ['Automation'],
+          liveUrl: '',
+          summary: 'Automated daily report extraction (Python, Selenium, Pandas, GitHub Actions) syncing IvyDMS into Neon PostgreSQL with Telegram alerts.',
+          problem: 'Daily ERP operational reports required repetitive manual login, filtering, downloading, and cleaning every morning.',
+          architecture: 'Scheduled GitHub Actions runner executing headless Chrome Selenium scripts, normalizing data with Pandas, upserting to Neon, and alerting via Telegram.',
+          features: [
+            'Unattended daily cron execution via GitHub Actions',
+            'Automated data cleaning, deduplication, and PostgreSQL sync',
+            'Instant Telegram bot notifications with run summaries'
+          ],
+          stack: ['Python', 'Selenium', 'Pandas', 'GitHub Actions', 'Telegram API']
+        },
+        {
+          id: 'PRJ-06',
+          title: 'Browser Utilities & Sales Trackers',
+          categories: ['Automation'],
+          liveUrl: '',
+          summary: 'Tampermonkey scripts, Sales Return PDF bulk-archivers, and zero-backend Excel-parsing trackers.',
+          problem: 'Enterprise web portals lacked quick operational guardrails, bulk PDF archiving, and instant client-side Excel analytics.',
+          architecture: 'Modular Tampermonkey userscripts, JavaScript bookmarklets, and client-side SheetJS trackers running entirely in the browser.',
+          features: [
+            'Live picklist counters and credit-limit warnings inside ERP portals',
+            'Bulk Sales Return PDF conversion and automated filing',
+            'Zero-backend drag-and-drop Excel sales pacing dashboards'
+          ],
+          stack: ['Tampermonkey', 'JavaScript', 'Headless Chrome', 'SheetJS']
+        },
+        {
+          id: 'PRJ-07',
+          title: 'Corporate Branding & AI Media',
+          categories: ['Design'],
+          liveUrl: '',
+          summary: 'Custom logos, 25th-anniversary posters, UI graphics, and AI image-to-video creative campaigns.',
+          problem: 'Internal milestones, corporate events, and digital portals needed sharp, realistic visual design rather than generic templates.',
+          architecture: 'Combining clean typographic branding principles with modern AI image-to-video generation workflows.',
+          features: [
+            'Corporate event banners, milestone posters, and brand marks',
+            'Clean internal portal headers and UI graphic assets',
+            'Cinematic short-form AI image-to-video promotional clips'
+          ],
+          stack: ['Branding', 'UI Graphics', 'AI Image-to-Video', 'Print Design']
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projectsGrid');
+      const filterTabs = document.querySelectorAll('.filter-tab');
+
+      function renderProjects(activeFilter = 'all') {
+        projectsGrid.innerHTML = '';
+        const filtered = activeFilter === 'all'
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.categories.includes(activeFilter));
+
+        filtered.forEach((proj) => {
+          const card = document.createElement('article');
+          card.className = 'bg-surface border border-white/10 hover:border-emeraldNeon/60 rounded-xl p-6 flex flex-col justify-between gap-5 transition duration-200 hover:-translate-y-1 cursor-pointer group';
+
+          const badges = proj.categories
+            .map((c) => `<span class="px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-[11px] font-mono text-emeraldNeon">${c}</span>`)
+            .join('');
+
+          const stackTags = proj.stack.slice(0, 3)
+            .map((s) => `<span class="px-2 py-0.5 rounded bg-[#101010] border border-white/10 text-[11px] font-mono text-neutral-400">${s}</span>`)
+            .join('');
+
+          const liveBtnHtml = proj.liveUrl
+            ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emeraldNeon/10 border border-emeraldNeon/40 text-[11px] font-mono text-emeraldNeon hover:bg-emeraldNeon hover:text-black transition">LIVE ↗</a>`
+            : `<span class="text-[11px] font-mono text-neutral-500 group-hover:text-emeraldNeon transition">SPEC ↗</span>`;
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-neutral-500">${proj.id}</span>
+                <div class="flex flex-wrap gap-1.5">${badges}</div>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-emeraldNeon transition mb-2">${proj.title}</h3>
+              <p class="text-sm text-neutral-400 leading-relaxed">${proj.summary}</p>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">${stackTags}</div>
+              ${liveBtnHtml}
+            </div>
+          `;
+
+          card.addEventListener('click', () => openModal(proj));
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((t) => {
+            t.classList.remove('active', 'border-emeraldNeon', 'bg-emeraldNeon/10', 'text-emeraldNeon');
+            t.classList.add('border-white/10', 'bg-surface', 'text-neutral-400');
+          });
+          tab.classList.add('active', 'border-emeraldNeon', 'bg-emeraldNeon/10', 'text-emeraldNeon');
+          tab.classList.remove('border-white/10', 'bg-surface', 'text-neutral-400');
+          renderProjects(tab.dataset.filter);
+        });
+      });
+
+      renderProjects('all');
+
+      /* ----------------------------------------------------------------------
+         5. PROJECT MODAL
+         ---------------------------------------------------------------------- */
+      const modal = document.getElementById('projectModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalProblem = document.getElementById('modalProblem');
+      const modalArchitecture = document.getElementById('modalArchitecture');
+      const modalFeatures = document.getElementById('modalFeatures');
+      const modalStack = document.getElementById('modalStack');
+      const modalLiveWrap = document.getElementById('modalLiveWrap');
+      const modalLiveLink = document.getElementById('modalLiveLink');
+
+      function openModal(proj) {
+        modalMeta.textContent = `${proj.id} // ${proj.categories.join(' • ')}`;
+        modalTitle.textContent = proj.title;
+        modalProblem.textContent = proj.problem;
+        modalArchitecture.textContent = proj.architecture;
+        modalFeatures.innerHTML = proj.features
+          .map((f) => `<li class="flex items-start gap-2"><span class="text-emeraldNeon font-mono">→</span><span>${f}</span></li>`)
+          .join('');
+        modalStack.innerHTML = proj.stack
+          .map((s) => `<span class="px-2.5 py-1 rounded bg-[#101010] border border-white/10 text-xs font-mono text-neutral-300">${s}</span>`)
+          .join('');
+
+        if (proj.liveUrl) {
+          modalLiveLink.href = proj.liveUrl;
+          modalLiveWrap.classList.remove('hidden');
+        } else {
+          modalLiveWrap.classList.add('hidden');
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         6. MOBILE NAVIGATION & ACTIVE SCROLL SPY
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileDrawer.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+      });
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      window.addEventListener('scroll', () => {
+        let currentId = 'home';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 160;
+          if (window.scrollY >= top) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. CONTACT FORM HANDLER
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('senderName').value.trim();
+        const email = document.getElementById('senderEmail').value.trim();
+        const message = document.getElementById('senderMessage').value.trim();
+        if (!name || !email || !message) {
+          showToast('Please fill in all fields before sending.');
+          return;
+        }
+        showToast(`Thanks ${name}! Message prepared (ready for webhook).`);
+        contactForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
