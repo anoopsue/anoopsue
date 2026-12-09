@@ -24,7 +24,7 @@
             emeraldNeon: '#4bffa5',
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'tem-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
         }
@@ -44,7 +44,7 @@
     body {
       background-color: var(--bg-main);
       color: #eeeeee;
-      font-family: 'Plus Jakarta Sans', -apple-tem, BlinkMactemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -231,31 +231,16 @@
       <!-- Slanted Portrait Container (Left / Center-Left) -->
       <div class="relative w-full max-w-[440px] sm:max-w-[540px] lg:max-w-[600px] aspect-[4/3.6] lg:ml-6 group">
         <div class="slanted-portrait-frame w-full h-full shadow-2xl">
-          <!-- Portrait Image: defaults to portrait.png next to index.html, with clean fallback -->
+          <!-- Portrait Image: loads portrait.png from the same directory -->
           <img
             id="heroPortrait"
             src="portrait.png"
             alt="Anoop Suseelan monochrome portrait"
             class="w-full h-full object-cover object-center grayscale contrast-125 brightness-95 transition duration-500 group-hover:scale-[1.03]"
-            onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan+%E2%80%A2+Click+Change+Photo';"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan';"
           />
           <div class="portrait-vignette"></div>
         </div>
-
-        <!-- Discreet Floating "Change Photo" Button (Hover on desktop, subtle on mobile) -->
-        <button
-          id="changePhotoBtn"
-          type="button"
-          class="absolute top-4 right-14 sm:right-20 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/75 border border-white/15 text-xs font-mono text-neutral-200 hover:border-emeraldNeon hover:text-emeraldNeon opacity-85 lg:opacity-0 lg:group-hover:opacity-100 transition-all backdrop-blur-sm"
-          title="Upload your local portrait photo (saved in browser)"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-            <circle cx="12" cy="13" r="3" />
-          </svg>
-          <span>Change Photo</span>
-        </button>
-        <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
       </div>
 
       <!-- Right-Center Intro Text (Overlapping right edge of slanted portrait on desktop) -->
@@ -652,43 +637,7 @@
       };
 
       /* ----------------------------------------------------------------------
-         2. PORTRAIT UPLOAD & LOCALSTORAGE PERSISTENCE
-         ---------------------------------------------------------------------- */
-      const heroPortrait = document.getElementById('heroPortrait');
-      const changePhotoBtn = document.getElementById('changePhotoBtn');
-      const photoFileInput = document.getElementById('photoFileInput');
-      const STORAGE_KEY = 'anoop_cvio_portrait_dataurl';
-
-      try {
-        const savedPortrait = localStorage.getItem(STORAGE_KEY);
-        if (savedPortrait) {
-          heroPortrait.src = savedPortrait;
-        }
-      } catch (e) {}
-
-      changePhotoBtn.addEventListener('click', () => {
-        photoFileInput.click();
-      });
-
-      photoFileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (evt) {
-          const dataUrl = evt.target.result;
-          heroPortrait.src = dataUrl;
-          try {
-            localStorage.setItem(STORAGE_KEY, dataUrl);
-            showToast('Portrait updated & saved locally!');
-          } catch (err) {
-            showToast('Portrait updated for this session.');
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      /* ----------------------------------------------------------------------
-         3. OVERSIZED HERO TYPING ANIMATION
+         2. OVERSIZED HERO TYPING ANIMATION
          ---------------------------------------------------------------------- */
       const phrases = [
         'I build AI systems',
@@ -730,7 +679,7 @@
       }, 2200);
 
       /* ----------------------------------------------------------------------
-         4. PROJECTS DATA, RENDERING & FILTERING
+         3. PROJECTS DATA, RENDERING & FILTERING
          ---------------------------------------------------------------------- */
       const PROJECTS = [
         {
@@ -900,7 +849,7 @@
       renderProjects('all');
 
       /* ----------------------------------------------------------------------
-         5. PROJECT MODAL
+         4. PROJECT MODAL
          ---------------------------------------------------------------------- */
       const modal = document.getElementById('projectModal');
       const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -952,7 +901,7 @@
       });
 
       /* ----------------------------------------------------------------------
-         6. MOBILE NAVIGATION & ACTIVE SCROLL SPY
+         5. MOBILE NAVIGATION & ACTIVE SCROLL SPY
          ---------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
