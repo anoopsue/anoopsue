@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anoop Suseelan — AI-Powered Developer, ERP Automation & Designer</title>
   <meta name="description" content="Personal portfolio of Anoop Suseelan based in Kerala, India. AI-Powered Developer, ERP Automation Specialist, Android Builder & Visual Designer." />
+  <meta name="theme-color" content="#101010" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anoopsue.site/" />
+  <meta property="og:title" content="Anoop Suseelan — AI-Powered Developer, ERP Automation & Designer" />
+  <meta property="og:description" content="Custom ERPs, corporate web platforms, Android utilities, and headless automation pipelines engineered in Kerala, India." />
+  <meta property="og:image" content="https://anoopsue.site/portrait.png" />
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,29 +88,30 @@
       50% { transform: scale(1.15); opacity: 1; }
     }
 
-    /* Cvio-style slanted parallelogram portrait clip-path */
+    /* Cvio-style slanted parallelogram portrait clip-path (softened to keep face fully visible) */
     .slanted-portrait-frame {
-      clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%);
-      -webkit-clip-path: polygon(22% 0%, 100% 0%, 78% 100%, 0% 100%);
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      -webkit-clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
       position: relative;
-      background: #141414;
+      background: #101010;
       overflow: hidden;
     }
 
     @media (max-width: 768px) {
       .slanted-portrait-frame {
-        clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
-        -webkit-clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
+        -webkit-clip-path: polygon(8% 0%, 100% 0%, 92% 100%, 0% 100%);
       }
     }
 
-    /* Dark vignette overlay to blend portrait seamlessly into #101010 */
+    /* Dark vignette overlay to blend shifted portrait seamlessly into #101010 */
     .portrait-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 48% 42%, rgba(16, 16, 16, 0) 35%, rgba(16, 16, 16, 0.78) 92%),
+        radial-gradient(circle at 54% 42%, rgba(16, 16, 16, 0) 38%, rgba(16, 16, 16, 0.76) 92%),
+        linear-gradient(to right, #101010 0%, rgba(16, 16, 16, 0.65) 14%, transparent 32%),
         linear-gradient(to top, #101010 0%, rgba(16, 16, 16, 0.25) 26%, transparent 55%),
         linear-gradient(to bottom, rgba(16, 16, 16, 0.65) 0%, transparent 22%);
     }
@@ -223,20 +232,20 @@
   <!-- ========================================================================
        2. FULL-VIEWPORT HERO SECTION (CVIO LAYOUT)
        ======================================================================== -->
-  <section id="home" class="relative z-10 min-h-screen flex flex-col justify-between pt-24 pb-10 px-6 sm:px-10 max-w-7xl mx-auto">
+  <section id="home" class="relative z-10 min-h-screen flex flex-col justify-between pt-20 pb-8 px-6 sm:px-10 max-w-7xl mx-auto">
 
     <!-- Main Center Stage: Slanted Portrait + Overlapping Intro Text -->
-    <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-6">
+    <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-4">
 
       <!-- Slanted Portrait Container (Left / Center-Left) -->
-      <div class="relative w-full max-w-[440px] sm:max-w-[540px] lg:max-w-[600px] aspect-[4/3.6] lg:ml-6 group">
+      <div class="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[550px] aspect-[4/3.5] lg:max-h-[58vh] lg:ml-6 group">
         <div class="slanted-portrait-frame w-full h-full shadow-2xl">
-          <!-- Portrait Image: loads portrait.png from the same directory -->
+          <!-- Portrait Image: shifted right so face & glasses sit cleanly inside the slanted frame -->
           <img
             id="heroPortrait"
             src="portrait.png"
             alt="Anoop Suseelan monochrome portrait"
-            class="w-full h-full object-cover object-center grayscale contrast-125 brightness-95 transition duration-500 group-hover:scale-[1.03]"
+            class="w-full h-full object-cover object-[20%_center] translate-x-6 sm:translate-x-8 grayscale contrast-125 brightness-95 transition duration-500 group-hover:scale-[1.03]"
             onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan';"
           />
           <div class="portrait-vignette"></div>
@@ -244,7 +253,7 @@
       </div>
 
       <!-- Right-Center Intro Text (Overlapping right edge of slanted portrait on desktop) -->
-      <div class="relative z-20 mt-8 lg:mt-0 lg:-ml-20 xl:-ml-16 max-w-md text-center lg:text-left">
+      <div class="relative z-20 mt-8 lg:mt-0 lg:-ml-16 xl:-ml-12 max-w-md text-center lg:text-left">
         <p class="text-base sm:text-lg leading-relaxed text-neutral-300 font-light">
           Hello, I’m <span class="text-emeraldNeon font-semibold">Anoop Suseelan</span>, an AI-Powered Developer, ERP Automation & Designer based in Kerala, India.
         </p>
@@ -260,7 +269,7 @@
     </div>
 
     <!-- Bottom Row: Contact Info (Left) + Oversized Typing Headline (Center) -->
-    <div class="relative z-20 mt-6 lg:mt-0 flex flex-col-reverse lg:flex-row items-center lg:items-end justify-between gap-6">
+    <div class="relative z-20 mt-4 lg:mt-0 flex flex-col-reverse lg:flex-row items-center lg:items-end justify-between gap-6">
 
       <!-- Bottom-Left Contact Info -->
       <div class="text-xs font-mono text-neutral-400 space-y-1.5 text-center lg:text-left shrink-0">
@@ -279,8 +288,8 @@
 
       <!-- Bottom-Center Oversized Typing Headline -->
       <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
-        <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2.1rem, 5.4vw, 4.9rem);">
-          <span id="typingText">I build Financial web app</span><span class="typing-cursor" aria-hidden="true"></span>
+        <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2rem, 4.8vw, 4.4rem);">
+          <span id="typingText">I build AI Financial apps</span><span class="typing-cursor" aria-hidden="true"></span>
         </h1>
       </div>
 
@@ -514,11 +523,11 @@
         </div>
       </div>
 
-      <!-- Right Column: Contact Form (Connected to anoopsue@gmail.com via Web3Forms) -->
+      <!-- Right Column: Contact Form (AJAX Web3Forms connected to anoopsue@gmail.com) -->
       <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="lg:col-span-7 bg-surface border border-white/10 rounded-xl p-6 sm:p-8 space-y-5">
         <input type="hidden" name="access_key" value="feb91fe0-5901-4c07-86db-b1292935845e" />
         <input type="hidden" name="subject" value="New Portfolio Inquiry from anoopsue.site" />
-        <input type="hidden" name="redirect" value="https://anoopsue.site/#contact" />
+        <input type="hidden" name="from_name" value="Anoop Suseelan Portfolio" />
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -535,7 +544,7 @@
           <label for="senderMessage" class="block font-mono text-xs uppercase tracking-wider text-neutral-400 mb-2">Message</label>
           <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your project, ERP workflow, or idea..." class="w-full px-4 py-3 rounded-lg bg-[#101010] border border-white/10 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emeraldNeon transition resize-y"></textarea>
         </div>
-        <button id="submitBtn" type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] transition">
+        <button id="submitBtn" type="submit" class="w-full sm:w-auto px-7 py-3 rounded-lg bg-emeraldNeon text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#6effb7] disabled:opacity-60 disabled:cursor-not-allowed transition">
           Send Message
         </button>
       </form>
@@ -615,10 +624,20 @@
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('opacity-100', 'translate-y-0');
           toastEl.classList.add('opacity-0', 'translate-y-3');
-        }, 3200);
+        }, 3500);
       }
 
       window.copyText = function (text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || 'Copied to clipboard!'))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      };
+
+      function fallbackCopy(text, successMsg) {
         const temp = document.createElement('textarea');
         temp.value = text;
         temp.setAttribute('readonly', '');
@@ -634,7 +653,7 @@
         } finally {
           document.body.removeChild(temp);
         }
-      };
+      }
 
       /* ----------------------------------------------------------------------
          2. OVERSIZED HERO TYPING ANIMATION
@@ -901,7 +920,47 @@
       });
 
       /* ----------------------------------------------------------------------
-         5. MOBILE NAVIGATION & ACTIVE SCROLL SPY
+         5. AJAX CONTACT FORM (Web3Forms)
+         ---------------------------------------------------------------------- */
+      const contactForm = document.getElementById('contactForm');
+      const submitBtn = document.getElementById('submitBtn');
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        const formData = new FormData(contactForm);
+        const payload = Object.fromEntries(formData.entries());
+
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+
+          if (response.ok && result.success) {
+            showToast("Message sent! I'll get back to you soon.");
+            contactForm.reset();
+          } else {
+            showToast(result.message || 'Submission failed. Please email anoopsue@gmail.com.');
+          }
+        } catch (err) {
+          showToast('Network error. Please email anoopsue@gmail.com directly.');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. MOBILE NAVIGATION & ACTIVE SCROLL SPY
          ---------------------------------------------------------------------- */
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
       const mobileDrawer = document.getElementById('mobileDrawer');
