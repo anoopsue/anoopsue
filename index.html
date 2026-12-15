@@ -238,9 +238,9 @@
   <!-- ========================================================================
        2. FULL-VIEWPORT HERO SECTION (CVIO LAYOUT + WEBGL2 PARTICLE PORTRAIT)
        ======================================================================== -->
-  <section id="home" class="relative z-10 min-h-screen flex flex-col justify-between pt-20 pb-8 px-6 sm:px-10 max-w-7xl mx-auto">
+ <section id="home" class="relative z-10 min-h-screen w-full overflow-x-clip flex flex-col">
 
-    <!-- Full-Hero WebGL2 Particle Canvas (gathers into portrait on load, scatters on scroll) -->
+    <!-- Full-Width WebGL2 Particle Canvas (spans entire horizontal screen) -->
     <canvas
       id="portraitParticles"
       role="img"
@@ -248,101 +248,73 @@
       class="absolute inset-0 w-full h-full pointer-events-none z-10"
     ></canvas>
 
-    <!-- Main Center Stage: Slanted Portrait Anchor + Overlapping Intro Text -->
-    <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-4">
+    <!-- Centered Content Container (keeps your layout aligned at max-w-7xl) -->
+    <div class="relative z-20 flex-1 flex flex-col justify-between pt-20 pb-8 px-6 sm:px-10 max-w-7xl mx-auto w-full">
 
-      <!-- Slanted Portrait Anchor (crossfades in once particles unite, hides when scattering on scroll) -->
-      <div id="portraitAnchor" class="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[550px] aspect-[4/3.5] lg:max-h-[58vh] lg:ml-6 group">
-        <div class="slanted-portrait-frame w-full h-full shadow-2xl">
-          <img
-            id="heroPortrait"
-            src="portrait.png"
-            alt="Anoop Suseelan monochrome portrait"
-            class="w-full h-full object-cover object-[20%_center] translate-x-6 sm:translate-x-8 grayscale contrast-125 brightness-95 opacity-0 transition-transform duration-500 group-hover:scale-[1.03]"
-            onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan';"
-          />
-          <div id="portraitVignette" class="portrait-vignette opacity-0"></div>
+      <!-- Main Center Stage: Slanted Portrait Anchor + Overlapping Intro Text -->
+      <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-4">
+
+        <!-- Slanted Portrait Anchor -->
+        <div id="portraitAnchor" class="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[550px] aspect-[4/3.5] lg:max-h-[58vh] lg:ml-6 group">
+          <div class="slanted-portrait-frame w-full h-full shadow-2xl">
+            <img
+              id="heroPortrait"
+              src="portrait.png"
+              alt="Anoop Suseelan monochrome portrait"
+              class="w-full h-full object-cover object-[20%_center] translate-x-6 sm:translate-x-8 grayscale contrast-125 brightness-95 opacity-0 transition-transform duration-500 group-hover:scale-[1.03]"
+              onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan';"
+            />
+            <div id="portraitVignette" class="portrait-vignette opacity-0"></div>
+          </div>
+        </div>
+
+        <!-- Right-Center Intro Text -->
+        <div class="relative z-20 mt-8 lg:mt-0 lg:-ml-16 xl:-ml-12 max-w-md text-center lg:text-left">
+          <p class="text-base sm:text-lg leading-relaxed text-neutral-300 font-light">
+            Hello, I’m <span class="text-emeraldNeon font-semibold">Anoop Suseelan</span>, an AI-Powered Developer, ERP Automation & Designer based in Kerala, India.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+            <a href="#works" class="px-5 py-2.5 rounded-md bg-emeraldNeon text-black text-xs font-mono font-semibold uppercase tracking-wider hover:bg-[#6effb7] transition">
+              Explore Works
+            </a>
+            <a href="#contact" class="px-5 py-2.5 rounded-md border border-white/15 bg-white/5 text-neutral-200 text-xs font-mono font-medium uppercase tracking-wider hover:border-emeraldNeon hover:text-emeraldNeon transition">
+              Get In Touch
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Right-Center Intro Text (Overlapping right edge of slanted portrait on desktop) -->
-      <div class="relative z-20 mt-8 lg:mt-0 lg:-ml-16 xl:-ml-12 max-w-md text-center lg:text-left">
-        <p class="text-base sm:text-lg leading-relaxed text-neutral-300 font-light">
-          Hello, I’m <span class="text-emeraldNeon font-semibold">Anoop Suseelan</span>, an AI-Powered Developer, ERP Automation & Designer based in Kerala, India.
-        </p>
-        <div class="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-          <a href="#works" class="px-5 py-2.5 rounded-md bg-emeraldNeon text-black text-xs font-mono font-semibold uppercase tracking-wider hover:bg-[#6effb7] transition">
-            Explore Works
-          </a>
-          <a href="#contact" class="px-5 py-2.5 rounded-md border border-white/15 bg-white/5 text-neutral-200 text-xs font-mono font-medium uppercase tracking-wider hover:border-emeraldNeon hover:text-emeraldNeon transition">
-            Get In Touch
-          </a>
+      <!-- Bottom Row: Contact Info (Left) + Oversized Typing Headline (Center) -->
+      <div class="relative z-20 mt-4 lg:mt-0 flex flex-col-reverse lg:flex-row items-center lg:items-end justify-between gap-6">
+
+        <!-- Bottom-Left Contact Info -->
+        <div class="text-xs font-mono text-neutral-400 space-y-1.5 text-center lg:text-left shrink-0">
+          <div>
+            <span class="text-neutral-500">E:</span>
+            <button
+              type="button"
+              onclick="copyText('anoopsue@gmail.com', 'Email copied to clipboard!')"
+              class="hover:text-emeraldNeon transition ml-1"
+              title="Click to copy email"
+            >
+              anoopsue@gmail.com
+            </button>
+          </div>
         </div>
+
+        <!-- Bottom-Center Oversized Typing Headline -->
+        <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
+          <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2rem, 4.8vw, 4.4rem);">
+            <span id="typingText">I build AI Financial apps</span><span class="typing-cursor" aria-hidden="true"></span>
+          </h1>
+        </div>
+
+        <!-- Spacer for right social bar balance on desktop -->
+        <div class="hidden lg:block w-10 shrink-0"></div>
       </div>
     </div>
 
-    <!-- Bottom Row: Contact Info (Left) + Oversized Typing Headline (Center) -->
-    <div class="relative z-20 mt-4 lg:mt-0 flex flex-col-reverse lg:flex-row items-center lg:items-end justify-between gap-6">
-
-      <!-- Bottom-Left Contact Info -->
-      <div class="text-xs font-mono text-neutral-400 space-y-1.5 text-center lg:text-left shrink-0">
-        <div>
-          <span class="text-neutral-500">E:</span>
-          <button
-            type="button"
-            onclick="copyText('anoopsue@gmail.com', 'Email copied to clipboard!')"
-            class="hover:text-emeraldNeon transition ml-1"
-            title="Click to copy email"
-          >
-            anoopsue@gmail.com
-          </button>
-        </div>
-      </div>
-
-      <!-- Bottom-Center Oversized Typing Headline -->
-      <div class="w-full lg:flex-1 text-center lg:text-left lg:pl-14 xl:pl-20">
-        <h1 class="font-extrabold text-white tracking-tight leading-none" style="font-size: clamp(2rem, 4.8vw, 4.4rem);">
-          <span id="typingText">I build AI Financial apps</span><span class="typing-cursor" aria-hidden="true"></span>
-        </h1>
-      </div>
-
-      <!-- Spacer for right social bar balance on desktop -->
-      <div class="hidden lg:block w-10 shrink-0"></div>
-    </div>
-
-    <!-- Right-Edge Vertical Social Bar (Fixed on large screens) -->
-    <aside class="hidden lg:flex flex-col items-center gap-4 fixed right-7 bottom-10 z-40" aria-label="Social Links">
-      <span class="writing-vertical text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-400">
-        Follow Me
-      </span>
-      <span class="w-px h-[45px] bg-white/20"></span>
-      <div class="flex flex-col items-center gap-3.5 text-neutral-400">
-        <!-- WhatsApp -->
-        <a href="https://wa.me/919497427172" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="WhatsApp" title="WhatsApp (+91 94974 27172)">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.126.555 4.202 1.608 6.028L0 24l6.115-1.604a11.98 11.98 0 005.916 1.547h.005c6.644 0 12.03-5.386 12.03-12.031C24.066 5.385 18.678 0 12.031 0zm6.993 17.008c-.296.835-1.718 1.594-2.388 1.693-.614.092-1.411.131-2.275-.144-.525-.167-1.198-.391-2.062-.764-3.628-1.566-5.997-5.22-6.178-5.462-.18-.241-1.474-1.962-1.474-3.743 0-1.781.933-2.656 1.264-3.018.331-.362.723-.452.964-.452.241 0 .482.002.693.013.222.011.52-.085.814.622.301.724 1.024 2.505 1.114 2.686.09.181.15.392.03.633-.12.241-.181.392-.361.603-.181.211-.38.472-.542.633-.181.181-.369.377-.158.739.211.362.937 1.546 2.012 2.504 1.383 1.233 2.549 1.616 2.911 1.797.361.181.572.151.783-.09.211-.241.904-1.055 1.145-1.417.241-.362.482-.301.813-.181.331.121 2.108.994 2.469 1.175.362.181.603.271.693.422.09.151.09.874-.206 1.709z"/>
-          </svg>
-        </a>
-        <!-- Telegram -->
-        <a href="https://t.me/anoop_sue" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="Telegram" title="Telegram (@anoop_sue)">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-          </svg>
-        </a>
-        <!-- Instagram -->
-        <a href="https://instagram.com/anoopsuee" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldNeon transition" aria-label="Instagram" title="Instagram (@anoopsuee)">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
-        <!-- Email -->
-        <button type="button" onclick="copyText('anoopsue@gmail.com', 'Email copied to clipboard!')" class="hover:text-emeraldNeon transition" aria-label="Copy Email" title="Copy Email (anoopsue@gmail.com)">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-        </button>
-      </div>
-    </aside>
+    <!-- Right-Edge Vertical Social Bar (keep your existing <aside> here) -->
   </section>
 
   <!-- ========================================================================
