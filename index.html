@@ -93,7 +93,7 @@
       clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
       -webkit-clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
       position: relative;
-      background: #101010;
+      background: transparent;
       overflow: hidden;
     }
 
@@ -104,7 +104,7 @@
       }
     }
 
-    /* Dark vignette overlay to blend shifted portrait seamlessly into #101010 */
+    /* Dark vignette overlay to blend original photo seamlessly into #101010 */
     .portrait-vignette {
       position: absolute;
       inset: 0;
@@ -114,6 +114,12 @@
         linear-gradient(to right, #101010 0%, rgba(16, 16, 16, 0.65) 14%, transparent 32%),
         linear-gradient(to top, #101010 0%, rgba(16, 16, 16, 0.25) 26%, transparent 55%),
         linear-gradient(to bottom, rgba(16, 16, 16, 0.65) 0%, transparent 22%);
+    }
+
+    #heroPortrait,
+    #portraitVignette,
+    #portraitParticles {
+      will-change: opacity;
     }
 
     /* Vertical "Follow Me" text */
@@ -230,25 +236,32 @@
   </header>
 
   <!-- ========================================================================
-       2. FULL-VIEWPORT HERO SECTION (CVIO LAYOUT)
+       2. FULL-VIEWPORT HERO SECTION (CVIO LAYOUT + WEBGL2 PARTICLE PORTRAIT)
        ======================================================================== -->
   <section id="home" class="relative z-10 min-h-screen flex flex-col justify-between pt-20 pb-8 px-6 sm:px-10 max-w-7xl mx-auto">
 
-    <!-- Main Center Stage: Slanted Portrait + Overlapping Intro Text -->
+    <!-- Full-Hero WebGL2 Particle Canvas (gathers into portrait on load, scatters on scroll) -->
+    <canvas
+      id="portraitParticles"
+      role="img"
+      aria-label="Particle portrait of Anoop Suseelan"
+      class="absolute inset-0 w-full h-full pointer-events-none z-10"
+    ></canvas>
+
+    <!-- Main Center Stage: Slanted Portrait Anchor + Overlapping Intro Text -->
     <div class="relative flex-1 flex flex-col lg:flex-row items-center justify-center lg:justify-start my-auto py-4">
 
-      <!-- Slanted Portrait Container (Left / Center-Left) -->
-      <div class="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[550px] aspect-[4/3.5] lg:max-h-[58vh] lg:ml-6 group">
+      <!-- Slanted Portrait Anchor (crossfades in once particles unite, hides when scattering on scroll) -->
+      <div id="portraitAnchor" class="relative w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[550px] aspect-[4/3.5] lg:max-h-[58vh] lg:ml-6 group">
         <div class="slanted-portrait-frame w-full h-full shadow-2xl">
-          <!-- Portrait Image: shifted right so face & glasses sit cleanly inside the slanted frame -->
           <img
             id="heroPortrait"
             src="portrait.png"
             alt="Anoop Suseelan monochrome portrait"
-            class="w-full h-full object-cover object-[20%_center] translate-x-6 sm:translate-x-8 grayscale contrast-125 brightness-95 transition duration-500 group-hover:scale-[1.03]"
+            class="w-full h-full object-cover object-[20%_center] translate-x-6 sm:translate-x-8 grayscale contrast-125 brightness-95 opacity-0 transition-transform duration-500 group-hover:scale-[1.03]"
             onerror="this.onerror=null; this.src='https://placehold.co/900x800/181818/4bffa5?text=Anoop+Suseelan';"
           />
-          <div class="portrait-vignette"></div>
+          <div id="portraitVignette" class="portrait-vignette opacity-0"></div>
         </div>
       </div>
 
@@ -615,6 +628,425 @@
   <script>
     (function () {
       'use strict';
+
+      /* ----------------------------------------------------------------------
+         0. WEBGL2 PARTICLE PORTRAIT ENGINE
+            (Curved gather on load -> crossfade to original portrait ->
+             dissolve & scatter on scroll)
+         ---------------------------------------------------------------------- */
+      (function initWebGLPortrait() {
+        const canvas = document.getElementById('portraitParticles');
+        const anchor = document.getElementById('portraitAnchor');
+        const imgEl = document.getElementById('heroPortrait');
+        const vignetteEl = document.getElementById('portraitVignette');
+        if (!canvas || !anchor || !imgEl) return;
+
+        function fallbackToStatic() {
+          imgEl.style.opacity = '1';
+          if (vignetteEl) vignetteEl.style.opacity = '1';
+          canvas.style.display = 'none';
+        }
+
+        const gl = canvas.getContext('webgl2', {
+          alpha: true,
+          premultipliedAlpha: true,
+          antialias: false
+        });
+        if (!gl) return fallbackToStatic();
+
+        const VERT_SRC = `#version 300 es
+precision highp float;
+
+in vec2 aHome;   // 0..1 inside the anchor rect
+in vec3 aAir;    // x,y 0..1 over the canvas, z = depth (0 near, 1 far)
+in vec4 aInfo;   // brightness, delay, duration, phase
+in float aDust;  // 0 = portrait tile, 1 = ambient dust
+
+uniform vec2 uRes;       // canvas CSS px
+uniform vec4 uRect;      // anchor x, y, w, h in canvas CSS px
+uniform float uCell;     // tile pitch, CSS px
+uniform float uDpr;
+uniform float uTime;     // seconds, always running
+uniform float uReveal;   // seconds since play
+uniform float uScatter;  // 0 = face, 1 = blown back into the air
+uniform vec2 uMouse;     // CSS px, far away when absent
+
+out float vBright;
+out float vLand;
+out float vAlpha;
+out float vPhase;
+out float vDust;
+
+float inOut(float t) {
+  return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
+}
+
+void main() {
+  float bright = aInfo.x;
+  float delay  = aInfo.y;
+  float dur    = aInfo.z;
+  float phase  = aInfo.w;
+  float depth  = aAir.z;
+  bool dust    = aDust > 0.5;
+
+  // Air position: slow float, nearer specks drift further.
+  vec2 drift = vec2(sin(uTime * 0.31 + phase * 6.283), cos(uTime * 0.23 + phase * 9.1))
+             * (6.0 + 22.0 * (1.0 - depth));
+  vec2 air  = aAir.xy * uRes + drift;
+  vec2 home = uRect.xy + aHome * uRect.zw;
+
+  // Reveal: fade in as a speck (staggered), then fly home.
+  float appear = smoothstep(0.0, 0.8, uReveal - delay * 0.35);
+  float fly    = dust ? 0.0 : clamp((uReveal - delay) / dur, 0.0, 1.0);
+  float e      = inOut(fly);
+
+  // Scroll: tiles leave in a ragged order rather than all at once.
+  float q = clamp(uScatter * 1.7 - phase * 0.7, 0.0, 1.0);
+  q = q * q;
+
+  float k = e * (1.0 - q); // 1 = sitting in the face
+  vec2 pos = mix(air, home, k);
+
+  // Curved path reads as gathered rather than linear tweening.
+  vec2 d = home - air;
+  pos += vec2(-d.y, d.x) * 0.18 * sin(3.14159 * k) * (phase - 0.5);
+
+  // Pointer parts the tiles it passes over.
+  vec2 m = pos - uMouse;
+  float ml = length(m);
+  pos += (ml > 0.001 ? m / ml : vec2(0.0)) * smoothstep(110.0, 0.0, ml) * 16.0 * k;
+
+  float land  = smoothstep(0.55, 1.0, k);
+  float speck = mix(2.2, 0.9, depth);
+  float tile  = uCell * (0.28 + 0.72 * bright);
+  float size  = mix(speck, tile, land);
+
+  float dustA = dust ? mix(0.55, 0.22, smoothstep(2.0, 4.0, uReveal)) : 1.0;
+  vAlpha  = appear * mix(0.25 + 0.55 * (1.0 - depth), 1.0, land) * dustA;
+  vBright = bright;
+  vLand   = land;
+  vPhase  = phase;
+  vDust   = aDust;
+
+  vec2 clip = pos / uRes * 2.0 - 1.0;
+  gl_Position  = vec4(clip.x, -clip.y, 0.0, 1.0);
+  gl_PointSize = max(size * uDpr, 1.0);
+}`;
+
+        const FRAG_SRC = `#version 300 es
+precision highp float;
+
+uniform float uTime;
+
+in float vBright;
+in float vLand;
+in float vAlpha;
+in float vPhase;
+in float vDust;
+out vec4 outColor;
+
+void main() {
+  float twinkle = 0.9 + 0.1 * sin(uTime * 1.6 + vPhase * 47.0);
+
+  // Monochrome portrait tile with subtle #4bffa5 emerald highlight accent
+  vec3 mono = vec3(0.94, 0.96, 0.95);
+  vec3 emerald = vec3(0.294, 1.0, 0.647);
+  float accentMix = smoothstep(0.72, 1.0, vPhase) * 0.16;
+  vec3 tile = mix(mono, emerald, accentMix) * (0.1 + 0.95 * vBright) * twinkle;
+
+  // Floating specks & ambient dust carry a soft emerald-white glow
+  vec3 speck = mix(vec3(0.85, 0.95, 0.91), emerald, vDust * 0.55 + 0.2);
+  vec3 rgb = mix(speck, tile, vLand);
+
+  outColor = vec4(rgb * vAlpha, vAlpha);
+}`;
+
+        function compileShader(type, source) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, source);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            throw new Error(gl.getShaderInfoLog(sh) || 'Shader compile error');
+          }
+          return sh;
+        }
+
+        let program;
+        try {
+          program = gl.createProgram();
+          gl.attachShader(program, compileShader(gl.VERTEX_SHADER, VERT_SRC));
+          gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, FRAG_SRC));
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(program) || 'Program link error');
+          }
+        } catch (err) {
+          console.error(err);
+          return fallbackToStatic();
+        }
+
+        gl.useProgram(program);
+        const loc = {
+          res: gl.getUniformLocation(program, 'uRes'),
+          rect: gl.getUniformLocation(program, 'uRect'),
+          cell: gl.getUniformLocation(program, 'uCell'),
+          dpr: gl.getUniformLocation(program, 'uDpr'),
+          time: gl.getUniformLocation(program, 'uTime'),
+          reveal: gl.getUniformLocation(program, 'uReveal'),
+          scatter: gl.getUniformLocation(program, 'uScatter'),
+          mouse: gl.getUniformLocation(program, 'uMouse')
+        };
+
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        const attrNames = ['aHome', 'aAir', 'aInfo', 'aDust'];
+        const attrSizes = [2, 3, 4, 1];
+        const buffers = attrNames.map((name, i) => {
+          const buf = gl.createBuffer();
+          const aLoc = gl.getAttribLocation(program, name);
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.enableVertexAttribArray(aLoc);
+          gl.vertexAttribPointer(aLoc, attrSizes[i], gl.FLOAT, false, 0, 0);
+          return buf;
+        });
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+        const DUST_RATIO = 0.07;
+
+        let count = 0;
+        let settleTime = 2.8;
+        let cellPitch = 4.5;
+        let lastAnchorWidth = -1;
+        let sourceImg = null;
+        let isVisible = true;
+        let rafId = null;
+
+        const bootTime = performance.now() / 1000;
+        const revealStart = bootTime - (reducedMotion ? 100 : 0);
+
+        const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
+        function onPointerMove(e) {
+          const rect = canvas.getBoundingClientRect();
+          mouse.tx = e.clientX - rect.left;
+          mouse.ty = e.clientY - rect.top;
+          if (mouse.x < -999) {
+            mouse.x = mouse.tx;
+            mouse.y = mouse.ty;
+          }
+        }
+        function onPointerLeave() {
+          mouse.tx = mouse.ty = mouse.x = mouse.y = -9999;
+        }
+        if (finePointer) {
+          window.addEventListener('pointermove', onPointerMove, { passive: true });
+          document.addEventListener('pointerleave', onPointerLeave);
+        }
+
+        function smoothstep(edge0, edge1, x) {
+          const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
+          return t * t * (3 - 2 * t);
+        }
+
+        function samplePortrait(img, anchorW, anchorH) {
+          const cell = Math.min(5.2, Math.max(3.2, anchorW / 145));
+          const cols = Math.max(24, Math.round(anchorW / cell));
+          const rows = Math.max(24, Math.round(anchorH / cell));
+
+          const off = document.createElement('canvas');
+          off.width = cols;
+          off.height = rows;
+          const offCtx = off.getContext('2d', { willReadFrequently: true });
+          offCtx.imageSmoothingQuality = 'high';
+
+          // Match CSS object-cover + object-[20%_center] + right shift
+          const scale = Math.max(cols / img.naturalWidth, rows / img.naturalHeight);
+          const drawW = img.naturalWidth * scale;
+          const drawH = img.naturalHeight * scale;
+          const offsetX = (cols - drawW) * 0.20;
+          const offsetY = (rows - drawH) * 0.50;
+          const shiftPx = window.innerWidth >= 640 ? 32 : 24;
+          const shiftCols = (shiftPx / anchorW) * cols;
+
+          offCtx.drawImage(img, offsetX + shiftCols, offsetY, drawW, drawH);
+
+          let data;
+          try {
+            data = offCtx.getImageData(0, 0, cols, rows).data;
+          } catch (err) {
+            fallbackToStatic();
+            return null;
+          }
+
+          const lum = new Float32Array(cols * rows);
+          const slant = window.innerWidth <= 768 ? 0.08 : 0.15;
+
+          for (let y = 0; y < rows; y++) {
+            const ny = (y + 0.5) / rows;
+            const leftEdge = slant * (1 - ny);
+            const rightEdge = 1 - slant * ny;
+            for (let x = 0; x < cols; x++) {
+              const nx = (x + 0.5) / cols;
+              if (nx < leftEdge || nx > rightEdge) {
+                lum[y * cols + x] = 0;
+                continue;
+              }
+              const idx = (y * cols + x) * 4;
+              const l = (0.2126 * data[idx] + 0.7152 * data[idx + 1] + 0.0722 * data[idx + 2]) / 255;
+              const a = data[idx + 3] / 255;
+              const edgeFade = smoothstep(leftEdge, leftEdge + 0.08, nx) *
+                               smoothstep(rightEdge, rightEdge - 0.06, nx) *
+                               smoothstep(0.0, 0.10, ny) *
+                               smoothstep(1.0, 0.84, ny);
+              lum[y * cols + x] = l * a * edgeFade;
+            }
+          }
+
+          const valid = Array.from(lum).filter((v) => v >= 0.035).sort((a, b) => a - b);
+          const lo = valid[Math.floor(valid.length * 0.02)] ?? 0;
+          const hi = valid[Math.floor(valid.length * 0.97)] ?? 1;
+          const span = Math.max(0.001, hi - lo);
+
+          const home = [];
+          const air = [];
+          const info = [];
+          const dust = [];
+          let maxSettle = 0;
+
+          function pushParticle(hx, hy, bright, isDust) {
+            home.push(hx, hy);
+            air.push(Math.random() * 1.2 - 0.1, Math.random() * 1.2 - 0.1, Math.random());
+            const delay = 0.25 + Math.random() * 0.9 + hy * 0.4;
+            const dur = 1.25 + Math.random() * 0.55;
+            if (!isDust) maxSettle = Math.max(maxSettle, delay + dur);
+            info.push(bright, delay, dur, Math.random());
+            dust.push(isDust ? 1 : 0);
+          }
+
+          for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+              const v = lum[y * cols + x];
+              if (v < 0.035 || (v < 0.08 && Math.random() < 0.45)) continue;
+              const n = Math.min(1, Math.max(0, (v - lo) / span));
+              const bright = 0.2 * n + 0.8 * smoothstep(0.1, 0.55, n);
+              pushParticle((x + 0.5) / cols, (y + 0.5) / rows, bright, false);
+            }
+          }
+
+          const faceCount = home.length / 2;
+          for (let i = 0; i < Math.round(faceCount * DUST_RATIO); i++) {
+            pushParticle(0.5, 0.5, 0.3, true);
+          }
+
+          return {
+            cell,
+            settle: maxSettle,
+            count: home.length / 2,
+            home: new Float32Array(home),
+            air: new Float32Array(air),
+            info: new Float32Array(info),
+            dust: new Float32Array(dust)
+          };
+        }
+
+        function rebuildBuffersIfNeeded() {
+          const rect = anchor.getBoundingClientRect();
+          if (!sourceImg || rect.width < 10 || Math.abs(rect.width - lastAnchorWidth) < 2) return;
+          lastAnchorWidth = rect.width;
+
+          const data = samplePortrait(sourceImg, rect.width, rect.height);
+          if (!data) return;
+
+          count = data.count;
+          settleTime = data.settle;
+          cellPitch = data.cell;
+          [data.home, data.air, data.info, data.dust].forEach((arr, idx) => {
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffers[idx]);
+            gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+          });
+        }
+
+        function render() {
+          if (!isVisible || !count) {
+            rafId = null;
+            return;
+          }
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cRect = canvas.getBoundingClientRect();
+          const w = Math.max(1, Math.round(cRect.width * dpr));
+          const h = Math.max(1, Math.round(cRect.height * dpr));
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+          }
+
+          rebuildBuffersIfNeeded();
+
+          const aRect = anchor.getBoundingClientRect();
+          const now = performance.now() / 1000;
+          const scatter = reducedMotion
+            ? 0
+            : Math.min(1, Math.max(0, -cRect.top / (cRect.height * 0.7)));
+
+          // Crossfade original photo in once particles unite; dissolve back on scroll
+          const revealElapsed = now - revealStart;
+          const assembled = reducedMotion ? 1 : smoothstep(settleTime - 0.55, settleTime, revealElapsed);
+          const still = 1 - smoothstep(0.0, 0.06, scatter);
+          const photoAlpha = assembled * still;
+
+          imgEl.style.opacity = photoAlpha.toFixed(3);
+          if (vignetteEl) vignetteEl.style.opacity = photoAlpha.toFixed(3);
+          canvas.style.opacity = (1 - photoAlpha).toFixed(3);
+
+          mouse.x += (mouse.tx - mouse.x) * 0.18;
+          mouse.y += (mouse.ty - mouse.y) * 0.18;
+
+          gl.viewport(0, 0, w, h);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+
+          gl.uniform2f(loc.res, cRect.width, cRect.height);
+          gl.uniform4f(loc.rect, aRect.left - cRect.left, aRect.top - cRect.top, aRect.width, aRect.height);
+          gl.uniform1f(loc.cell, cellPitch);
+          gl.uniform1f(loc.dpr, dpr);
+          gl.uniform1f(loc.time, now - bootTime);
+          gl.uniform1f(loc.reveal, revealElapsed);
+          gl.uniform1f(loc.scatter, scatter);
+          gl.uniform2f(loc.mouse, mouse.x, mouse.y);
+
+          gl.drawArrays(gl.POINTS, 0, count);
+          rafId = requestAnimationFrame(render);
+        }
+
+        function startLoop() {
+          if (isVisible && count > 0 && rafId === null) {
+            rafId = requestAnimationFrame(render);
+          }
+        }
+
+        const io = new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) startLoop();
+        });
+        io.observe(canvas);
+
+        function onImgReady() {
+          sourceImg = imgEl;
+          rebuildBuffersIfNeeded();
+          startLoop();
+        }
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          onImgReady();
+        } else {
+          imgEl.addEventListener('load', onImgReady, { once: true });
+          imgEl.addEventListener('error', fallbackToStatic, { once: true });
+        }
+      })();
 
       /* ----------------------------------------------------------------------
          1. TOAST & CLIPBOARD UTILITY (Iframe-safe)
