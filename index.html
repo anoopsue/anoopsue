@@ -366,6 +366,7 @@
         <p class="text-neutral-400 text-sm sm:text-base mt-2 max-w-xl">
           Custom ERPs, corporate web platforms, Android utilities, and headless automation pipelines engineered with AI-accelerated workflows.
         </p>
+          <a href="/hermes-erp/" class="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-md border border-emeraldNeon/40 bg-emeraldNeon/10 text-emeraldNeon text-xs font-mono font-semibold hover:bg-emeraldNeon hover:text-black transition">Explore Hermes ERP →</a>
       </div>
 
       <!-- Category Filter Tabs -->
@@ -1252,6 +1253,7 @@ void main() {
               </div>
               <h3 class="text-lg font-bold text-white group-hover:text-emeraldNeon transition mb-2">${proj.title}</h3>
               <p class="text-sm text-neutral-400 leading-relaxed">${proj.summary}</p>
+              ${proj.id === 'PRJ-01' ? '<a href="/hermes-erp/" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-3 text-xs font-mono font-semibold text-emeraldNeon hover:underline">Hermes ERP details →</a>' : ''}
             </div>
             <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">${stackTags}</div>
